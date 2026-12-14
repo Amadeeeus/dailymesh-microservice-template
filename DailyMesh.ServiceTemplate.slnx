@@ -2,5 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/DailyMesh.ServiceTemplate.Api/DailyMesh.ServiceTemplate.Api.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/DailyMesh.ServiceTemplate.TestsTemplate/DailyMesh.ServiceTemplate.TestsTemplate.csproj" />
+  </Folder>
 </Solution>
