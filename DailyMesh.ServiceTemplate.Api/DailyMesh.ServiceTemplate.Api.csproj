@@ -7,7 +7,44 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="AspNetCore.HealthChecks.Kafka" Version="9.0.0" />
+        <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+        <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
+        <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+        <PackageReference Include="Dapper" Version="2.1.100" />
+        <PackageReference Include="FastEndpoints" Version="9.0.0" />
+        <PackageReference Include="FastEndpoints.Swagger" Version="9.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+          <PrivateAssets>all</PrivateAssets>
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+        <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+        <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+        <PackageReference Include="Serilog.AspNetCore.Plus" Version="10.1.0" />
+        <PackageReference Include="StackExchange.Redis" Version="3.5.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Configuration\Extensions\" />
+      <Folder Include="Configuration\Options\" />
+      <Folder Include="Features\TemplateFeature\Domain\" />
+      <Folder Include="Features\TemplateFeature\Infrastructure\" />
+      <Folder Include="Shared\Caching\" />
+      <Folder Include="Shared\Domain\" />
+      <Folder Include="Shared\Exceptions\" />
+      <Folder Include="Shared\Infrastructure\" />
+      <Folder Include="Shared\Messaging\" />
+      <Folder Include="Shared\Middleware\" />
     </ItemGroup>
 
 </Project>
