@@ -10,6 +10,7 @@
         <PackageReference Include="AspNetCore.HealthChecks.Kafka" Version="9.0.0" />
         <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
         <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
+        <PackageReference Include="AutoMapper" Version="17.0.0" />
         <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
         <PackageReference Include="Dapper" Version="2.1.100" />
         <PackageReference Include="FastEndpoints" Version="9.0.0" />
@@ -24,6 +25,7 @@
         <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.16" />
         <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+        <PackageReference Include="Npgsql.OpenTelemetry" Version="11.0.0" />
         <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
         <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
@@ -35,13 +37,15 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Configuration\Extensions\" />
       <Folder Include="Configuration\Options\" />
+      <Folder Include="Features\TemplateFeature\Constants\" />
       <Folder Include="Features\TemplateFeature\Domain\" />
+      <Folder Include="Features\TemplateFeature\Entities\" />
       <Folder Include="Features\TemplateFeature\Infrastructure\" />
       <Folder Include="Shared\Caching\" />
+      <Folder Include="Shared\Constants\" />
       <Folder Include="Shared\Domain\" />
-      <Folder Include="Shared\Exceptions\" />
+      <Folder Include="Shared\Entities\" />
       <Folder Include="Shared\Infrastructure\" />
       <Folder Include="Shared\Messaging\" />
       <Folder Include="Shared\Middleware\" />
