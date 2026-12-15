@@ -31,13 +31,13 @@
         <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+        <PackageReference Include="Polly" Version="8.9.1" />
         <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
         <PackageReference Include="Serilog.AspNetCore.Plus" Version="10.1.0" />
         <PackageReference Include="StackExchange.Redis" Version="3.5.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Configuration\Options\" />
       <Folder Include="Features\TemplateFeature\Constants\" />
       <Folder Include="Features\TemplateFeature\Domain\" />
       <Folder Include="Features\TemplateFeature\Entities\" />
@@ -46,7 +46,6 @@
       <Folder Include="Shared\Constants\" />
       <Folder Include="Shared\Domain\" />
       <Folder Include="Shared\Entities\" />
-      <Folder Include="Shared\Messaging\" />
       <Folder Include="Shared\Middleware\" />
     </ItemGroup>
 
