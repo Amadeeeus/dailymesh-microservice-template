@@ -1,4 +1,5 @@
 ﻿using DailyMesh.ServiceTemplate.Api.Shared.Exceptions;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 
@@ -11,6 +12,8 @@ public static class ServiceCollectionExtensions
     {
         services.AddFastEndpoints();
         services.SwaggerDocument();
+        
+        services.AddDatabase(configuration);
         
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();

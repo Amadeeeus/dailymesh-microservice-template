@@ -46,7 +46,6 @@
       <Folder Include="Shared\Constants\" />
       <Folder Include="Shared\Domain\" />
       <Folder Include="Shared\Entities\" />
-      <Folder Include="Shared\Infrastructure\" />
       <Folder Include="Shared\Messaging\" />
       <Folder Include="Shared\Middleware\" />
     </ItemGroup>
