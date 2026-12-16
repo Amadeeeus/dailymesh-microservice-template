@@ -17,6 +17,29 @@ public class KafkaProducer(IProducer<string, string> producer, ILogger<KafkaProd
         
         var result = await producer.ProduceAsync(topic, kafkaMessage, token);
         
-        logger.LogDebug("Message published to {Topic}" + "Partition: {Partition}", result.Topic, result.Partition, result.Message);
+        logger.LogDebug("Message published to {Topic}" + "Partition: {Partition}, Offset: {Offset}", result.Topic, result.Partition, result.Offset);
+    }
+
+    public async Task ProduceRawAsync(string topic, string key, string payload,
+        CancellationToken token = default, Guid? messageId = null)
+    {
+        var kafkaMessage = new Message<string, string>
+        {
+            Key = key,
+            Value = payload,
+        };
+
+        if (messageId is { } id)
+        {
+            kafkaMessage.Headers = new Headers()
+            {
+                {"MessageId", id.ToByteArray()}
+            };
+        }
+
+        var result = await producer.ProduceAsync(topic, kafkaMessage, token);
+
+        logger.LogDebug("Message published to {Topic}" + "Partition: {Partition}, Offset: {Offset}", result.Topic,
+            result.Partition, result.Offset);
     }
 }

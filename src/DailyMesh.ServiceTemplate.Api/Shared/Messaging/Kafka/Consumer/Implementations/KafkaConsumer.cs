@@ -3,6 +3,8 @@ using Confluent.Kafka;
 using global::Polly;
 using global::Polly.Retry;
 using DailyMesh.ServiceTemplate.Api.Configuration.Options;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+using DailyMesh.ServiceTemplate.Api.Shared.Messaging.Inbox.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Messaging.Kafka.Consumer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Messaging.Kafka.Producer.Interfaces;
 using Microsoft.Extensions.Options;
@@ -129,27 +131,75 @@ public class KafkaConsumer<TMessage, THandler>(
             .Build();
     }
 
-    private async Task ProcessMessageAsync(ConsumeResult<string, string> result, ResiliencePipeline pipeline,  CancellationToken stoppingToken)
+    private async Task ProcessMessageAsync(
+        ConsumeResult<string, string> result,
+        ResiliencePipeline retryPipeline,
+        CancellationToken ct)
     {
-        var message = JsonSerializer.Deserialize<TMessage>(result.Message.Value);
+        var message = JsonSerializer.Deserialize<TMessage>(
+            result.Message.Value);
 
         if (message is null)
         {
-            throw new JsonException("Deserialized null message");
+            throw new JsonException(
+                "Kafka message deserialization failed.");
         }
 
-        var context = new KafkaMessageContext(result.Topic, result.Message.Key, result.Partition.Value,
-            result.Offset.Value);
-        
-        await pipeline.ExecuteAsync(async stoppingToken =>
+        var context = new KafkaMessageContext(
+            result.Topic,
+            result.Message.Key,
+            result.Partition.Value,
+            result.Offset.Value,
+            GetMessageId(result));
+
+        await retryPipeline.ExecuteAsync(async token =>
         {
-            await using var scope = factory.CreateAsyncScope();
-            
-            var handler = scope.ServiceProvider.GetRequiredService<THandler>();
-            
-            await handler.HandleAsync(message, context, stoppingToken);
-            
-        },  stoppingToken);
+            await using var scope =
+                factory.CreateAsyncScope();
+
+            var handler = scope.ServiceProvider
+                .GetRequiredService<THandler>();
+
+            var dbContext = scope.ServiceProvider
+                .GetRequiredService<ApplicationDbContext>();
+
+            var inboxService = scope.ServiceProvider
+                .GetRequiredService<IInboxService>();
+
+            await using var transaction =
+                await dbContext.Database
+                    .BeginTransactionAsync(token);
+
+            if (context.MessageId is { } messageId)
+            {
+                var registered =
+                    await inboxService.TryRegisterAsync(
+                        messageId,
+                        consumerOptions.GroupId,
+                        token);
+
+                if (!registered)
+                {
+                    logger.LogDebug(
+                        "Message {MessageId} already processed.",
+                        messageId);
+
+                    await transaction.CommitAsync(token);
+
+                    return;
+                }
+            }
+
+            await handler.HandleAsync(
+                message,
+                context,
+                token);
+
+            await dbContext.SaveChangesAsync(token);
+
+            await transaction.CommitAsync(token);
+
+        }, ct);
     }
     
     private async Task SendToDeadLetterAsync(
@@ -180,5 +230,17 @@ public class KafkaConsumer<TMessage, THandler>(
             consumerOptions.DeadLetterTopic,
             result.Partition.Value,
             result.Offset.Value);
+    }
+
+    private static Guid? GetMessageId(ConsumeResult<string, string> result)
+    {
+        var header = result.Message.Headers?
+            .LastOrDefault(x => x.Key == "message-id");
+
+        var bytes = header?.GetValueBytes();
+        
+        return bytes is { Length: 16} 
+            ? new Guid(bytes) 
+            : null;
     }
 }
