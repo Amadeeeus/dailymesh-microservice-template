@@ -1,5 +1,5 @@
-﻿using DailyMesh.ServiceTemplate.Api.Shared.Messaging.Inbox;
-using DailyMesh.ServiceTemplate.Api.Shared.Messaging.Outbox;
+﻿using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
 using Microsoft.EntityFrameworkCore;
 
 namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
