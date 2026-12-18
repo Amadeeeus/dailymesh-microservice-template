@@ -12,7 +12,7 @@ public static class TelemetryExtensions
     {
         var section = configuration.GetRequiredSection(TelemetryOptions.SectionName);
         
-        var telemetryOptions = configuration
+        var telemetryOptions = section
             .Get<TelemetryOptions>() ??
                                throw new InvalidOperationException("Telemetry configuration is missing");
 
@@ -24,7 +24,7 @@ public static class TelemetryExtensions
         services
             .AddOptions<TelemetryOptions>()
             .Bind(section)
-            .Validate(x=>string.IsNullOrWhiteSpace(
+            .Validate(x=>!string.IsNullOrWhiteSpace(
                 x.ServiceName))
             .Validate(x=>Uri.TryCreate(
                 x.Endpoint,

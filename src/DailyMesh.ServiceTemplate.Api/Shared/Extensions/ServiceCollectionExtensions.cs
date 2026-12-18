@@ -3,6 +3,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Authentification;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Cashing;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Observability;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
@@ -22,6 +23,8 @@ public static class ServiceCollectionExtensions
         
         services.AddDatabase(configuration);
         services.AddCashing(configuration);
+        services.AddKafkaMessaging(configuration);
+        services.AddInboxServices(configuration);
         services.AddAuthentificationJwt(configuration);
         services.AddHealthChecks(configuration);
         services.AddApplicationTelemetry(configuration);

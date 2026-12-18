@@ -9,7 +9,7 @@ public static class DatabaseExtensions
     public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration
-            .GetConnectionString("Default") 
+            .GetConnectionString("DefaultConnection") 
                                ?? throw new InvalidOperationException("Не найдена конфигурация БД");
         
         services.AddSingleton<NpgsqlDataSource>(_ => 

@@ -17,6 +17,9 @@ public static class AuthentificationExtensions
             .Validate(x=>x.ClockSkewSeconds > 0)
             .ValidateOnStart();
 
+        services.AddAuthentication();
+        services.AddAuthorization();
+        
         return services;
     }
 }
