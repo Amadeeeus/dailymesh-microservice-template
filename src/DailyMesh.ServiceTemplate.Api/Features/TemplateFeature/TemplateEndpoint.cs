@@ -10,6 +10,8 @@ public class TemplateEndpoint : Endpoint<TemplateRequest, TemplateResponse>
     public override void Configure()
     {
         AllowAnonymous();
+        Roles("Administrators");
+        Permissions("products.create");
         Post("/api/template");
         
         Summary(s =>

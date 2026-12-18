@@ -1,4 +1,4 @@
-﻿namespace DailyMesh.ServiceTemplate.Api.Configuration.Options;
+﻿namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka;
 
 public class KafkaOptions
 {

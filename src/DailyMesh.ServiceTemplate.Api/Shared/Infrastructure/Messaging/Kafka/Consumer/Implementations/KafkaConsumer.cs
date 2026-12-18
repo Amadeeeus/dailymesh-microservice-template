@@ -1,6 +1,5 @@
 ﻿using System.Text.Json;
 using Confluent.Kafka;
-using DailyMesh.ServiceTemplate.Api.Configuration.Options;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Producer.Interfaces;

@@ -1,4 +1,5 @@
-﻿using FastEndpoints;
+﻿using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
+using FastEndpoints;
 using FastEndpoints.Swagger;
 using Serilog;
 
@@ -11,6 +12,12 @@ public static class WebApplicationExtensions
         app.UseSerilogRequestLogging();
         
         app.UseExceptionHandler();
+        
+        app.MapApplicationHealthChecks();
+        
+        app.UseAuthentication();
+        
+        app.UseAuthorization();
         
         app.UseFastEndpoints(options =>
         {

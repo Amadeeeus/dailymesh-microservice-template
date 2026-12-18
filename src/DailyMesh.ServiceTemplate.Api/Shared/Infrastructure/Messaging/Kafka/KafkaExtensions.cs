@@ -1,5 +1,4 @@
 ﻿using Confluent.Kafka;
-using DailyMesh.ServiceTemplate.Api.Configuration.Options;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Implementations;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Interfaces;
