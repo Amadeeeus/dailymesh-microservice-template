@@ -4,6 +4,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Cashing;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Observability;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
 using FastEndpoints;
 using FastEndpoints.Swagger;
@@ -22,6 +23,7 @@ public static class ServiceCollectionExtensions
         services.AddCashing(configuration);
         services.AddAuthentificationJwt(configuration);
         services.AddHealthChecks(configuration);
+        services.AddApplicationTelemetry(configuration);
         services.AddOutbox(configuration);
         services.AddInboxServices(configuration);
         services.AddExceptionHandler<GlobalExceptionHandler>();
