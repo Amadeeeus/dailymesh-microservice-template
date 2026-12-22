@@ -11,7 +11,7 @@
   "name": "DailyMesh Microservice Template",
   "shortName": "dailymesh-service",
   "sourceName": "DailyMesh.ServiceTemplate",
-  "description": "A .NET 10 microservice template with FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry and Docker.",
+  "description": "Шаблон микросервиса .NET 10 с FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry и Docker.",
   "preferNameDirectory": true,
   "tags": {
     "language": "C#",
@@ -23,14 +23,161 @@
       "datatype": "text",
       "defaultValue": "microservice-template",
       "replaces": "microservice-template",
-      "description": "Infrastructure service name."
+      "description": "Имя сервисной инфраструктуры"
     },
     "databaseName": {
       "type": "parameter",
       "datatype": "text",
       "defaultValue": "microservice_db",
       "replaces": "microservice_db",
-      "description": "PostgreSQL database name."
+      "description": "Имя базы данных"
+    },
+    "apiPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "8080",
+      "replaces": "8080",
+      "onlyIf": [
+        {
+          "after": "API_PORT="
+        }
+      ],
+      "description": "Внешний порт сервиса"
+    },
+    "postgresPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "5432",
+      "replaces": "5432",
+      "onlyIf": [
+        {
+          "after": "POSTGRES_PORT="
+        }
+      ],
+      "description": "Порт Postgres"
+    },
+    "redisPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "6379",
+      "replaces": "6379",
+      "onlyIf": [
+        {
+          "after": "REDIS_PORT="
+        }
+      ],
+      "description": "Порт Redis"
+    },
+    "kafkaPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "9092",
+      "replaces": "9092",
+      "onlyIf": [
+        {
+          "after": "KAFKA_PORT="
+        }
+      ],
+      "description": "Порт Kafka"
+    },
+    "dashboardPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "18888",
+      "replaces": "18888",
+      "onlyIf": [
+        {
+          "after": "DASHBOARD_PORT="
+        }
+      ],
+      "description": "Внешний порт Aspire дашборда"
+    },
+    "otlpPort": {
+      "type": "parameter",
+      "datatype": "int",
+      "defaultValue": "4317",
+      "replaces": "4317",
+      "onlyIf": [
+        {
+          "after": "OTLP_PORT="
+        }
+      ],
+      "description": "Внешный порт OTLP"
+    },
+    "useGitHubActions" :
+    {
+      "type" : "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер включения CI/CD GitHub Actions"
+    },
+    "useHttpResilience" : {
+      "type" : "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер политик HTTP"
+    },
+    "useTelemetry" : {
+      "type" : "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер телеметрии"
+    },
+    "useKafka" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер Kafka"
+    },
+    "useRedis" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер Redis"
+    },
+    "useOutbox" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер Outbox паттерна"
+    },
+    "useInbox" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер Inbox паттерна"
+    },
+    "useDockerfile" : 
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер присутствия Dockerfile"
+    },
+    "useDockerCompose" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер присутствия Docker Compose"
+    },
+    "useTemplateEnv" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер присутствия шаблона .env"
+    },
+    "useGitignore" :
+    {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "description": "Триггер присутствия шаблона .env"
     }
   },
   "sources": [
@@ -57,8 +204,95 @@
           "include": [
             "**/.env.example"
           ]
+        },
+        {
+          "condition": "(!useGitHubActions)",
+          "exclude": [
+            ".github/**"
+          ],
+        },
+        {
+          "condition": "(!useHttpResilience)",
+          "exclude": [
+            "**/Shared/Infrastructure/Resilience/**"
+          ]
+        },
+        {
+          "condition": "(!useKafka)",
+          "exclude": [
+            "**/Shared/Infrastructure/Messaging/Kafka/**",
+            "**/Shared/Infrastructure/Messaging/Outbox/**",
+            "**/Shared/Infrastructure/Messaging/Inbox/**"
+          ]
+        },
+        {
+          "condition": "(!useRedis)",
+          "exclude": [
+            "**/Shared/Infrastructure/Caching/Redis/**"
+          ]
+        },
+        {
+          "condition": "(!useOutbox)",
+          "exclude": [
+            "**/Shared/Infrastructure/Messaging/Outbox/**"
+          ]
+        },
+        {
+          "condition": "(!useInbox)",
+          "exclude": [
+            "**/Shared/Infrastructure/Messaging/Inbox/**"
+          ]
+        },
+        {
+          "condition": "(!useTelemetry)",
+          "exclude": [
+            "**/Shared/Infrastructure/Observability/**"
+          ]
+        },
+        {
+          "condition": "(!useDockerfile)",
+          "exclude": [
+            "**/Dockerfile",
+            ".dockerignore"
+          ]
+        },
+        {
+          "condition": "(!useDockerCompose)",
+          "exclude": [
+            "compose.yaml"
+          ]
+        },
+        {
+          "condition": "(!useTemplateEnv)",
+          "exclude": [
+            ".env.example"
+          ]
+        },
+        {
+          "condition": "(!useGitignore)",
+          "exclude": [
+            ".gitignore"
+          ]
         }
       ]
     }
-  ]
+  ],
+  "specialCustomOperations": {
+    "**/.env.example": {
+      "operations": [
+        {
+          "type": "conditional",
+          "configuration": {
+            "if": ["#if"],
+            "else": ["#else"],
+            "elseif": ["#elseif"],
+            "endif": ["#endif"],
+            "trim": true,
+            "wholeLine": true,
+            "evaluator": "C++"
+          }
+        }
+      ]
+    }
+  }
 }

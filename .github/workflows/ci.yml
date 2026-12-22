@@ -38,7 +38,7 @@ jobs:
 
       - name: Run tests
         run: dotnet test --configuration Release --no-build --no-restore
-
+#if(useDockerCompose || useDockerfile)
   docker-build:
     name: Docker Build and Publish
     runs-on: ubuntu-latest
@@ -82,3 +82,4 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+#endif

@@ -1,20 +1,20 @@
 ﻿using Microsoft.Extensions.Http.Resilience;
 using Polly;
 
-namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilence;
+namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilience;
 
-public static class HttpResilenceExtensions
+public static class HttpResilienceExtensions
 {
-    public static IServiceCollection AddApplicationHttpResilence(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddApplicationHttpResilience(this IServiceCollection services, IConfiguration configuration)
     {
-        var section = configuration.GetRequiredSection(HttpResilenceOptions.SectionName);
+        var section = configuration.GetRequiredSection(HttpResilienceOptions.SectionName);
         
         var resilenceOptions = section
-            .Get<HttpResilenceOptions>() ?? 
+            .Get<HttpResilienceOptions>() ?? 
                                throw new InvalidOperationException("HTTP resilence configuration is missing");
 
         services
-            .AddOptions<HttpResilenceOptions>()
+            .AddOptions<HttpResilienceOptions>()
             .Bind(section)
             .Validate(x => x.AttemptTimeoutSeconds >= 0)
             .Validate(x => x.BreakDurationSeconds >= 0)
