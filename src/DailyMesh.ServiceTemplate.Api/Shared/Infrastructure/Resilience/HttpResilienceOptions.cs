@@ -1,6 +1,6 @@
-﻿namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilence;
+﻿namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilience;
 
-public class HttpResilenceOptions
+public class HttpResilienceOptions
 {
     public const string SectionName = "HttpResilence";
     

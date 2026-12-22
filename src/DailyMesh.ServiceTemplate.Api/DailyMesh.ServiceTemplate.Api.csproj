@@ -8,11 +8,17 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <!--#if (useKafka)-->
         <PackageReference Include="AspNetCore.HealthChecks.Kafka" Version="9.0.0" />
+        <!--#endif-->
         <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+        <!--#if (useRedis)-->
         <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
+        <!--#endif-->
         <PackageReference Include="AutoMapper" Version="17.0.0" />
+        <!--#if (useKafka)-->
         <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
+        <!--#endif-->
         <PackageReference Include="Dapper" Version="2.1.100" />
         <PackageReference Include="FastEndpoints" Version="9.0.0" />
         <PackageReference Include="FastEndpoints.Swagger" Version="9.0.0" />
@@ -24,20 +30,30 @@
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
         <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
+        <!--#if (useRedis)-->
         <PackageReference Include="Microsoft.Extensions.Caching.Redis" Version="2.3.0" />
+        <!--#endif-->
         <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.16" />
+        <!--#if (useHttpResilience)-->
         <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="11.1.0" />
+        <!--#endif-->
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
         <PackageReference Include="Npgsql.OpenTelemetry" Version="11.0.0" />
+        <!--#if (useTelemetry)-->
         <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
         <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
         <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+        <!--#endif-->
+        <!--#if (useKafka)-->
         <PackageReference Include="Polly" Version="8.9.1" />
+        <!--#endif-->
         <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
         <PackageReference Include="Serilog.AspNetCore.Plus" Version="10.1.0" />
+        <!--#if (useRedis)-->
         <PackageReference Include="StackExchange.Redis" Version="3.5.0" />
+        <!--#endif-->
     </ItemGroup>
 
     <ItemGroup>

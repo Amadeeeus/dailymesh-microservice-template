@@ -1,13 +1,28 @@
 ﻿using DailyMesh.ServiceTemplate.Api.Shared.Exceptions;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Authentification;
+// #if(useRedis)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Cashing;
+// #endif
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
+// #if(useInbox && useKafka)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
+// #endif
+
+// #if(useKafka)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka;
+// #endif
+
+// #if(useOutbox && useKafka)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
+// #endif
+
+// #if(useTelemetry)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Observability;
+// #endif
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
-using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilence;
+// #if(useHttpResilience)
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Resilience;
+// #endif
 using FastEndpoints;
 using FastEndpoints.Swagger;
 
@@ -22,15 +37,28 @@ public static class ServiceCollectionExtensions
         services.SwaggerDocument();
         
         services.AddDatabase(configuration);
+        // #if(useRedis)
         services.AddCashing(configuration);
+        // #endif
+        // #if(useKafka)
         services.AddKafkaMessaging(configuration);
+        // #endif
+        // #if(useInbox && useKafka)
         services.AddInboxServices(configuration);
+        // #endif
         services.AddAuthentificationJwt(configuration);
         services.AddHealthChecks(configuration);
+        // #if(useTelemetry)
         services.AddApplicationTelemetry(configuration);
-        services.AddApplicationHttpResilence(configuration);
+        // #endif
+        // #if (useHttpResilience)
+        services.AddApplicationHttpResilience(configuration);
+        // #else
+        // services.AddHttpClient()
+        // #endif
+        // #if(useOutbox && useKafka)
         services.AddOutbox(configuration);
-        services.AddInboxServices(configuration);
+        // #endif
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
         

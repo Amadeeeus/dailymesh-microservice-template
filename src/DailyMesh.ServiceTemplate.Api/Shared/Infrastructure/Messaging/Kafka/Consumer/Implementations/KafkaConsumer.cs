@@ -1,6 +1,8 @@
 ﻿using System.Text.Json;
 using Confluent.Kafka;
+// #if(useOutbox) 
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox.Interfaces;
+// #endif
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Producer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
@@ -88,7 +90,7 @@ public class KafkaConsumer<TMessage, THandler>(
         finally
         {
             consumer.Close();
-            var pipeline = new Polly.ResiliencePipelineBuilder().Build();
+            var pipeline = new ResiliencePipelineBuilder().Build();
         }
     }
     
@@ -161,14 +163,17 @@ public class KafkaConsumer<TMessage, THandler>(
 
             var dbContext = scope.ServiceProvider
                 .GetRequiredService<ApplicationDbContext>();
-
+            
+            // #if(useInbox)
             var inboxService = scope.ServiceProvider
                 .GetRequiredService<IInboxService>();
-
+            // #endif
+            
             await using var transaction =
                 await dbContext.Database
                     .BeginTransactionAsync(token);
-
+            
+            // #if(useInbox)
             if (context.MessageId is { } messageId)
             {
                 var registered =
@@ -188,7 +193,7 @@ public class KafkaConsumer<TMessage, THandler>(
                     return;
                 }
             }
-
+            // #endif
             await handler.HandleAsync(
                 message,
                 context,
