@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Pavel Kravchenko",
+  "classifications": [
+    "Web",
+    "Microservice",
+    "FastEndpoints",
+    "Docker"
+  ],
+  "identity": "DailyMesh.ServiceTemplate",
+  "name": "DailyMesh Microservice Template",
+  "shortName": "dailymesh-service",
+  "sourceName": "DailyMesh.ServiceTemplate",
+  "description": "A .NET 10 microservice template with FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry and Docker.",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "symbols": {
+    "serviceName": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "microservice-template",
+      "replaces": "microservice-template",
+      "description": "Infrastructure service name."
+    },
+    "databaseName": {
+      "type": "parameter",
+      "datatype": "text",
+      "defaultValue": "microservice_db",
+      "replaces": "microservice_db",
+      "description": "PostgreSQL database name."
+    }
+  },
+  "sources": [
+    {
+      "source": "./",
+      "target": "./",
+      "exclude": [
+        "**/[Bb]in/**",
+        "**/[Oo]bj/**",
+        "**/.template.config/**",
+        "**/.git/**",
+        "**/.idea/**",
+        "**/.vs/**",
+        "**/.vscode/**",
+        "**/TestResults/**",
+        "**/*.user",
+        "**/*.suo",
+        "**/.env",
+        "**/.env.*",
+        "**/*.nupkg"
+      ],
+      "modifiers": [
+        {
+          "include": [
+            "**/.env.example"
+          ]
+        }
+      ]
+    }
+  ]
+}
