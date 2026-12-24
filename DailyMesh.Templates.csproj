@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+
+        <PackageId>DailyMesh.Templates</PackageId>
+        <PackageVersion>1.0.0</PackageVersion>
+        <Title>DailyMesh Microservice Template</Title>
+        <Authors>Pavel Kravchenko</Authors>
+
+        <Description>
+            Configurable .NET 10 microservice template with
+            Vertical Slice Architecture, FastEndpoints,
+            PostgreSQL, Kafka, Redis and OpenTelemetry.
+        </Description>
+
+        <PackageTags>dotnet-new;templates;microservices;fastendpoints;vertical-slice;kafka;docker</PackageTags>
+
+        <PackageProjectUrl>https://github.com/Amadeeeus/DailyMesh-Microservice-Template</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/Amadeeeus/DailyMesh-Microservice-Template.git</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+
+        <PackageType>Template</PackageType>
+        <IsPackable>true</IsPackable>
+        <IncludeContentInPack>true</IncludeContentInPack>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <ContentTargetFolders>content</ContentTargetFolders>
+
+        <EnableDefaultItems>false</EnableDefaultItems>
+        <NoDefaultExcludes>true</NoDefaultExcludes>
+        <NoWarn>$(NoWarn);NU5128</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Content
+                Include="src/**/*;tests/**/*;.template.config/**/*;.github/**/*;*.sln;*.slnx;.gitignore;.dockerignore;.env.example;compose.yaml;LICENSE;README.md"
+                Exclude="**/bin/**;**/obj/**;**/.idea/**;**/.vs/**;**/TestResults/**;**/.env;**/.env.*;**/*.user;**/*.suo;**/*.nupkg" />
+
+        <Content Include=".env.example"
+                 Condition="'$(MSBuildProjectDirectory)' != ''" />
+
+        <None Include="README.md"
+              Pack="true"
+              PackagePath="/" />
+    </ItemGroup>
+
+</Project>

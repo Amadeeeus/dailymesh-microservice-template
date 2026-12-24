@@ -185,6 +185,7 @@
       "source": "./",
       "target": "./",
       "exclude": [
+        "**/DailyMesh.Templates.csproj",
         "**/[Bb]in/**",
         "**/[Oo]bj/**",
         "**/.template.config/**",
