@@ -2,7 +2,7 @@
 
 public class HttpResilienceOptions
 {
-    public const string SectionName = "HttpResilence";
+    public const string SectionName = "HttpResilience";
     
     public int MaxRetryAttempts { get; set; } = 3;
     

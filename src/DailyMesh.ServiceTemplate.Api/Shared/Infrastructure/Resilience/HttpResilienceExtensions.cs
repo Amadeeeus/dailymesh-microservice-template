@@ -11,7 +11,7 @@ public static class HttpResilienceExtensions
         
         var resilenceOptions = section
             .Get<HttpResilienceOptions>() ?? 
-                               throw new InvalidOperationException("HTTP resilence configuration is missing");
+                               throw new InvalidOperationException("HTTP resilience configuration is missing");
 
         services
             .AddOptions<HttpResilienceOptions>()

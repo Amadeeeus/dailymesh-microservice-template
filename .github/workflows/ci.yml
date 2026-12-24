@@ -31,13 +31,13 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: dotnet restore DailyMesh.ServiceTemplate.slnx
 
       - name: Build solution
-        run: dotnet build --configuration Release --no-restore
+        run: dotnet build DailyMesh.ServiceTemplate.slnx --configuration Release --no-restore
 
       - name: Run tests
-        run: dotnet test --configuration Release --no-build --no-restore
+        run: dotnet test DailyMesh.ServiceTemplate.slnx --configuration Release --no-build --no-restore
 #if(useDockerCompose || useDockerfile)
   docker-build:
     name: Docker Build and Publish
