@@ -43,7 +43,7 @@ public static class ServiceCollectionExtensions
         // #if(useKafka)
         services.AddKafkaMessaging(configuration);
         // #endif
-        // #if(useInbox && useKafka && useEfCore)
+        //#if (useKafka && useEfCore && useInbox)
         services.AddInboxServices(configuration);
         // #endif
         services.AddAuthentificationJwt(configuration);
@@ -56,7 +56,7 @@ public static class ServiceCollectionExtensions
         // #else
         // services.AddHttpClient()
         // #endif
-        // #if(useOutbox && useKafka && useEfCore)
+        //#if (useKafka && useEfCore && useOutbox)
         services.AddOutbox(configuration);
         // #endif
         services.AddExceptionHandler<GlobalExceptionHandler>();

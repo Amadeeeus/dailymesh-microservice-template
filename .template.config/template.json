@@ -72,7 +72,6 @@
       ],
       "displayName": "Redis Port",
       "description": "External Redis port",
-      "isEnabled": "useRedis"
     },
     "kafkaPort": {
       "type": "parameter",
@@ -86,7 +85,6 @@
       ],
       "displayName": "Kafka Port",
       "description": "External Kafka broker port",
-      "isEnabled": "useKafka"
     },
     "dashboardPort": {
       "type": "parameter",
@@ -100,7 +98,6 @@
       ],
       "displayName": "Aspire Dashboard Port",
       "description": "External Aspire Dashboard port",
-      "isEnabled": "useTelemetry"
     },
     "otlpPort": {
       "type": "parameter",
@@ -114,7 +111,6 @@
       ],
       "displayName": "OTLP Port",
       "description": "External OpenTelemetry receiver port",
-      "isEnabled": "useTelemetry"
     },
     "useGitHubActions": {
       "type": "parameter",
@@ -156,16 +152,14 @@
       "datatype": "bool",
       "defaultValue": "true",
       "displayName": "Enable Transactional Outbox",
-      "description": "Include reliable outgoing messaging. Requires Kafka.",
-      "isEnabled": "useKafka && useEfCore"
+      "description": "Include reliable outgoing messaging. Requires Kafka and Entity Framework Core.",
     },
     "useInbox": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
       "displayName": "Enable Transactional Inbox",
-      "description": "Include idempotent message processing. Requires Kafka.",
-      "isEnabled": "useKafka && useEfCore"
+      "description": "Include idempotent message processing. Requires Kafka and Entity Framework Core.",
     },
     "useDockerfile": {
       "type": "parameter",
@@ -180,21 +174,20 @@
       "defaultValue": "true",
       "displayName": "Include Docker Compose",
       "description": "Include local container orchestration configuration",
-      "isEnabled": "useDockerfile"
     },
-    "useDapper" : {
-      "type" : "parameter",
+    "useDapper": {
+      "type": "parameter",
       "datatype": "bool",
       "defaultValue": "false",
       "displayName": "Include Dapper",
-      "description": "Include ORM Dapper and database connection factory",
+      "description": "Include Dapper and database connection factory"
     },
-    "useEfCore" : {
-      "type" : "parameter",
+    "useEfCore": {
+      "type": "parameter",
       "datatype": "bool",
       "defaultValue": "false",
-      "displayName": "Include EntityFrameworkCore",
-      "description": "Include ORM EntityFrameworkCore and database connection context",
+      "displayName": "Include Entity Framework Core",
+      "description": "Include Entity Framework Core and database context"
     },
     "useTemplateEnv": {
       "type": "parameter",
@@ -252,8 +245,18 @@
         {
           "condition": "(!useKafka)",
           "exclude": [
-            "**/Shared/Infrastructure/Messaging/Kafka/**",
-            "**/Shared/Infrastructure/Messaging/Outbox/**",
+            "**/Shared/Infrastructure/Messaging/Kafka/**"
+          ]
+        },
+        {
+          "condition": "(!useKafka || !useEfCore || !useOutbox)",
+          "exclude": [
+            "**/Shared/Infrastructure/Messaging/Outbox/**"
+          ]
+        },
+        {
+          "condition": "(!useKafka || !useEfCore || !useInbox)",
+          "exclude": [
             "**/Shared/Infrastructure/Messaging/Inbox/**"
           ]
         },
@@ -264,34 +267,15 @@
           ]
         },
         {
-          "condition": "(!useOutbox)",
-          "exclude": [
-            "**/Shared/Infrastructure/Messaging/Outbox/**"
-          ]
-        },
-        {
           "condition": "(!useDapper)",
           "exclude": [
-            "**/Shared/Infrastructure/Persistence/Dapper"
-          ]
-        },
-        {
-          "condition": "(!useKafka || !useEfCore)",
-          "exclude": [
-            "**/Shared/Infrastructure/Messaging/Outbox/**",
-            "**/Shared/Infrastructure/Messaging/Inbox/**"
+            "**/Shared/Infrastructure/Persistence/Dapper/**"
           ]
         },
         {
           "condition": "(!useEfCore)",
           "exclude": [
-            "**/Shared/Infrastructure/Persistence/EntityFrameworkCore"
-          ]
-        },
-        {
-          "condition": "(!useInbox)",
-          "exclude": [
-            "**/Shared/Infrastructure/Messaging/Inbox/**"
+            "**/Shared/Infrastructure/Persistence/EntityFrameworkCore/**"
           ]
         },
         {

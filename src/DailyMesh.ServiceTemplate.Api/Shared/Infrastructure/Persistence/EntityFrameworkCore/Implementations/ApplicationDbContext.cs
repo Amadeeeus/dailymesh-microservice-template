@@ -11,12 +11,12 @@ namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Entity
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-    // #if(useOutbox && useKafka && useEfCore)
+    //#if (useKafka && useEfCore && useOutbox)
     public DbSet<OutboxMessage> OutboxMessages =>
         Set<OutboxMessage>();
     // #endif
     
-    // #if(useInbox && useKafka && useEfCore)
+    //#if (useKafka && useEfCore && useOutbox)
     public DbSet<InboxMessage>  InboxMessages =>
         Set<InboxMessage>();
     // #endif
