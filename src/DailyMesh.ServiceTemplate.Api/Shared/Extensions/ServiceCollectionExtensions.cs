@@ -4,7 +4,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Authentification;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Cashing;
 // #endif
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
-// #if(useInbox && useKafka)
+//#if (useKafka && useEfCore && useInbox)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
 // #endif
 
@@ -35,8 +35,9 @@ public static class ServiceCollectionExtensions
     {
         services.AddFastEndpoints();
         services.SwaggerDocument();
-        
+        // #if(useDapper || useEfCore)
         services.AddDatabase(configuration);
+        // #endif
         // #if(useRedis)
         services.AddCashing(configuration);
         // #endif

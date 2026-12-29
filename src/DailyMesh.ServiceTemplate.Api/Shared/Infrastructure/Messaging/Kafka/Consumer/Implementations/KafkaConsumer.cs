@@ -1,12 +1,15 @@
 ﻿using System.Text.Json;
 using Confluent.Kafka;
-// #if(useOutbox) 
+//#if (useKafka && useEfCore && useInbox)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox.Interfaces;
 // #endif
+//#if (useKafka)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Producer.Interfaces;
-using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+// #endif
+//#if (useEfCore)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore;
+// #endif
 using Microsoft.Extensions.Options;
 using Polly;
 using Polly.Retry;
@@ -162,19 +165,19 @@ public class KafkaConsumer<TMessage, THandler>(
             var handler = scope.ServiceProvider
                 .GetRequiredService<THandler>();
 
+            // #if (useEfCore)
             var dbContext = scope.ServiceProvider
                 .GetRequiredService<ApplicationDbContext>();
-            
-            // #if(useInbox)
-            var inboxService = scope.ServiceProvider
-                .GetRequiredService<IInboxService>();
-            // #endif
-            
+
             await using var transaction =
                 await dbContext.Database
                     .BeginTransactionAsync(token);
-            
-            // #if(useInbox)
+            // #endif
+
+            // #if (useKafka && useEfCore && useInbox)
+            var inboxService = scope.ServiceProvider
+                .GetRequiredService<IInboxService>();
+
             if (context.MessageId is { } messageId)
             {
                 var registered =
@@ -195,14 +198,17 @@ public class KafkaConsumer<TMessage, THandler>(
                 }
             }
             // #endif
+
             await handler.HandleAsync(
                 message,
                 context,
                 token);
 
+            // #if (useEfCore)
             await dbContext.SaveChangesAsync(token);
 
             await transaction.CommitAsync(token);
+            // #endif
 
         }, ct);
     }

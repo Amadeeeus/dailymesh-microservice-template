@@ -1,0 +1,78 @@
+name: Template Validation
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-template:
+    name: Validate ${{ matrix.configuration }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - configuration: Full
+            arguments: --useEfCore true --useDapper true
+
+          - configuration: EfOnly
+            arguments: --useEfCore true --useDapper false
+
+          - configuration: DapperOnly
+            arguments: --useEfCore false --useDapper true
+
+          - configuration: Stateless
+            arguments: --useEfCore false --useDapper false
+
+          - configuration: NoKafka
+            arguments: --useEfCore true --useDapper true --useKafka false
+
+          - configuration: Minimal
+            arguments: >-
+              --useEfCore false
+              --useDapper false
+              --useKafka false
+              --useRedis false
+              --useTelemetry false
+              --useHttpResilience false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install template
+        run: dotnet new install .
+
+      - name: Generate project
+        run: |
+          dotnet new dailymesh-service \
+            -n Test.${{ matrix.configuration }} \
+            -o "${{ runner.temp }}/Test.${{ matrix.configuration }}" \
+            ${{ matrix.arguments }}
+
+      - name: Restore dependencies
+        working-directory: ${{ runner.temp }}/Test.${{ matrix.configuration }}
+        run: dotnet restore Test.${{ matrix.configuration }}.slnx
+
+      - name: Build generated solution
+        working-directory: ${{ runner.temp }}/Test.${{ matrix.configuration }}
+        run: |
+          dotnet build Test.${{ matrix.configuration }}.slnx \
+            --configuration Release \
+            --no-restore
