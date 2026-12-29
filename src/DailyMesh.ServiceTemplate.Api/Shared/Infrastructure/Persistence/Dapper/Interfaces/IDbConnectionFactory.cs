@@ -1,6 +1,6 @@
 ﻿using System.Data.Common;
 
-namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Interfaces;
+namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Dapper.Interfaces;
 
 public interface IDbConnectionFactory
 {

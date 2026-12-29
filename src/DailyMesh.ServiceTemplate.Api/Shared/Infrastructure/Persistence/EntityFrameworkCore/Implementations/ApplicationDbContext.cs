@@ -1,21 +1,22 @@
 ﻿// #if(useInbox && useKafka)
+
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
+using Microsoft.EntityFrameworkCore;
 // #endif
 // #if(useOutbox && useKafka)
-using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
 // #endif
-using Microsoft.EntityFrameworkCore;
 
-namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-    // #if(useOutbox && useKafka)
+    // #if(useOutbox && useKafka && useEfCore)
     public DbSet<OutboxMessage> OutboxMessages =>
         Set<OutboxMessage>();
     // #endif
     
-    // #if(useInbox && useKafka)
+    // #if(useInbox && useKafka && useEfCore)
     public DbSet<InboxMessage>  InboxMessages =>
         Set<InboxMessage>();
     // #endif

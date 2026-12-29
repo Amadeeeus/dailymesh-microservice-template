@@ -6,6 +6,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox.Interf
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Consumer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Producer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Polly;
 using Polly.Retry;

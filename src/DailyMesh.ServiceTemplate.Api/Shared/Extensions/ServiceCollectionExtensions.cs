@@ -12,7 +12,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka;
 // #endif
 
-// #if(useOutbox && useKafka)
+// #if(useOutbox && useKafka && useEfCore)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
 // #endif
 
@@ -43,7 +43,7 @@ public static class ServiceCollectionExtensions
         // #if(useKafka)
         services.AddKafkaMessaging(configuration);
         // #endif
-        // #if(useInbox && useKafka)
+        // #if(useInbox && useKafka && useEfCore)
         services.AddInboxServices(configuration);
         // #endif
         services.AddAuthentificationJwt(configuration);
@@ -56,7 +56,7 @@ public static class ServiceCollectionExtensions
         // #else
         // services.AddHttpClient()
         // #endif
-        // #if(useOutbox && useKafka)
+        // #if(useOutbox && useKafka && useEfCore)
         services.AddOutbox(configuration);
         // #endif
         services.AddExceptionHandler<GlobalExceptionHandler>();

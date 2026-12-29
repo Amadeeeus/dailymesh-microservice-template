@@ -1,0 +1,125 @@
+﻿{
+  "$schema": "https://json.schemastore.org/ide.host.json",
+  "icon": "icon.png",
+  "defaultSymbolVisibility": true,
+  "symbolInfo": [
+    {
+      "id": "serviceName",
+      "name": { "text": "Service Name" },
+      "description": { "text": "Infrastructure service name" },
+      "isVisible": true
+    },
+    {
+      "id": "databaseName",
+      "name": { "text": "Database Name" },
+      "description": { "text": "PostgreSQL database name" },
+      "isVisible": true
+    },
+    {
+      "id": "useKafka",
+      "name": { "text": "Enable Apache Kafka" },
+      "description": { "text": "Include Kafka producers and consumers" },
+      "isVisible": true
+    },
+    {
+      "id": "useOutbox",
+      "name": { "text": "Enable Transactional Outbox" },
+      "description": { "text": "Reliable outgoing messaging. Requires Kafka." },
+      "isVisible": true
+    },
+    {
+      "id": "useInbox",
+      "name": { "text": "Enable Transactional Inbox" },
+      "description": { "text": "Idempotent message processing. Requires Kafka." },
+      "isVisible": true
+    },
+    {
+      "id": "useRedis",
+      "name": { "text": "Enable Redis Cache" },
+      "description": { "text": "Include Redis caching infrastructure" },
+      "isVisible": true
+    },
+    {
+      "id": "useTelemetry",
+      "name": { "text": "Enable OpenTelemetry" },
+      "description": { "text": "Include distributed tracing and metrics" },
+      "isVisible": true
+    },
+    {
+      "id": "useHttpResilience",
+      "name": { "text": "Enable HTTP Resilience" },
+      "description": { "text": "Include HTTP resilience policies" },
+      "isVisible": true
+    },
+    {
+      "id": "useDockerfile",
+      "name": { "text": "Include Dockerfile" },
+      "description": { "text": "Include container build configuration" },
+      "isVisible": true
+    },
+    {
+      "id": "useDockerCompose",
+      "name": { "text": "Include Docker Compose" },
+      "description": { "text": "Include local container orchestration" },
+      "isVisible": true
+    },
+    {
+      "id": "useDapper",
+      "name": { "text": "Enable Dapper" },
+      "description": { "text": "Include ORM Dapper and database connection factory" },
+      "isVisible": true
+    },
+    {
+      "id": "useEfCore",
+      "name": { "text": "Enable EntityFrameworkCore" },
+      "description": { "text": "Include ORM EntityFrameworkCore and database connection context" },
+      "isVisible": true
+    },
+    {
+      "id": "useGitHubActions",
+      "name": { "text": "Include GitHub Actions" },
+      "description": { "text": "Include CI/CD workflows" },
+      "isVisible": true
+    },
+    {
+      "id": "useTemplateEnv",
+      "name": { "text": "Include .env.example" },
+      "isVisible": true
+    },
+    {
+      "id": "useGitignore",
+      "name": { "text": "Include .gitignore" },
+      "isVisible": true
+    },
+    {
+      "id": "apiPort",
+      "name": { "text": "API Port" },
+      "isVisible": true
+    },
+    {
+      "id": "postgresPort",
+      "name": { "text": "PostgreSQL Port" },
+      "isVisible": true
+    },
+    {
+      "id": "redisPort",
+      "name": { "text": "Redis Port" },
+      "isVisible": true
+    },
+    {
+      "id": "kafkaPort",
+      "name": { "text": "Kafka Port" },
+      "isVisible": true
+    },
+    {
+      "id": "dashboardPort",
+      "name": { "text": "Aspire Dashboard Port" },
+      "isVisible": true
+    },
+    {
+      "id": "otlpPort",
+      "name": { "text": "OTLP Port" },
+      "isVisible": true
+    }
+  ]
+}

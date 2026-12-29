@@ -19,16 +19,20 @@
         <!--#if (useKafka)-->
         <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
         <!--#endif-->
+        <!--#if (useDapper)-->
         <PackageReference Include="Dapper" Version="2.1.100" />
+        <!--#endif-->
         <PackageReference Include="FastEndpoints" Version="9.0.0" />
         <PackageReference Include="FastEndpoints.Swagger" Version="9.0.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3"/>
+        <!--#if (useEfCore)-->
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
+        <!--#endif-->
         <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" Version="11.1.0" />
         <!--#if (useRedis)-->
         <PackageReference Include="Microsoft.Extensions.Caching.Redis" Version="2.3.0" />
@@ -65,6 +69,7 @@
       <Folder Include="Shared\Constants\" />
       <Folder Include="Shared\Domain\" />
       <Folder Include="Shared\Entities\" />
+      <Folder Include="Shared\Infrastructure\Persistence\EntityFrameworkCore\" />
       <Folder Include="Shared\Middleware\" />
     </ItemGroup>
 
