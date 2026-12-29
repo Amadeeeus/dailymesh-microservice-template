@@ -7,13 +7,16 @@
 [![GitHub Stars](https://img.shields.io/github/stars/Amadeeeus/DailyMesh-Microservice-Template)](https://github.com/Amadeeeus/DailyMesh-Microservice-Template/stargazers)
 [![GitHub Issues](https://img.shields.io/github/issues/Amadeeeus/DailyMesh-Microservice-Template)](https://github.com/Amadeeeus/DailyMesh-Microservice-Template/issues)
 
+[![Telegram](https://img.shields.io/badge/Telegram-@Amadeeeus-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Amadeeeus)
+
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)
 ![Kafka](https://img.shields.io/badge/Apache%20Kafka-4.1-231F20?logo=apachekafka)
 ![Redis](https://img.shields.io/badge/Redis-7.4-DC382D?logo=redis)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-Observability-F5A800?logo=opentelemetry)
 
-> Build services, not boilerplate.
+Есть вопросы, предложения или замечания?
+Свяжитесь со мной в Telegram: [@Amadeeeus](https://t.me/Amadeeeus).
 
 **DailyMesh Microservice Template** — конфигурируемый шаблон для разработки современных микросервисов на платформе .NET 10 с использованием Vertical Slice Architecture и FastEndpoints.
 

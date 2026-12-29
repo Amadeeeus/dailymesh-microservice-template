@@ -1,6 +1,7 @@
 ﻿using System.Text.Json;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore;
 
 namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox.Implementations;
 

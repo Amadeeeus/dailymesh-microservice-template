@@ -1,0 +1,67 @@
+﻿{
+  "name": "DailyMesh — шаблон микросервиса",
+  "description": "Настраиваемый шаблон микросервиса .NET 10 с FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry и Docker.",
+
+  "symbols/serviceName/displayName": "Имя сервиса",
+  "symbols/serviceName/description": "Имя сервисной инфраструктуры",
+
+  "symbols/databaseName/displayName": "Имя базы данных",
+  "symbols/databaseName/description": "Имя базы данных PostgreSQL",
+
+  "symbols/apiPort/displayName": "Порт API",
+  "symbols/apiPort/description": "Внешний порт микросервиса",
+
+  "symbols/postgresPort/displayName": "Порт PostgreSQL",
+  "symbols/postgresPort/description": "Внешний порт PostgreSQL",
+
+  "symbols/redisPort/displayName": "Порт Redis",
+  "symbols/redisPort/description": "Внешний порт Redis",
+
+  "symbols/kafkaPort/displayName": "Порт Kafka",
+  "symbols/kafkaPort/description": "Внешний порт Kafka",
+
+  "symbols/dashboardPort/displayName": "Порт Aspire Dashboard",
+  "symbols/dashboardPort/description": "Внешний порт панели мониторинга",
+
+  "symbols/otlpPort/displayName": "Порт OTLP",
+  "symbols/otlpPort/description": "Порт приёма данных телеметрии",
+
+  "symbols/useKafka/displayName": "Подключить Apache Kafka",
+  "symbols/useKafka/description": "Добавить инфраструктуру обмена сообщениями через Kafka",
+
+  "symbols/useOutbox/displayName": "Подключить Transactional Outbox",
+  "symbols/useOutbox/description": "Надёжная отправка сообщений. Требуется Kafka.",
+
+  "symbols/useInbox/displayName": "Подключить Transactional Inbox",
+  "symbols/useInbox/description": "Идемпотентная обработка сообщений. Требуется Kafka.",
+
+  "symbols/useRedis/displayName": "Подключить Redis",
+  "symbols/useRedis/description": "Добавить инфраструктуру кеширования",
+
+  "symbols/useTelemetry/displayName": "Подключить OpenTelemetry",
+  "symbols/useTelemetry/description": "Добавить трассировку и сбор метрик",
+
+  "symbols/useHttpResilience/displayName": "Подключить HTTP Resilience",
+  "symbols/useHttpResilience/description": "Добавить политики отказоустойчивости HTTP-запросов",
+
+  "symbols/useDockerfile/displayName": "Добавить Dockerfile",
+  "symbols/useDockerfile/description": "Конфигурация сборки Docker-образа",
+
+  "symbols/useDockerCompose/displayName": "Добавить Docker Compose",
+  "symbols/useDockerCompose/description": "Конфигурация локального запуска контейнеров",
+
+  "symbols/useGitHubActions/displayName": "Добавить GitHub Actions",
+  "symbols/useGitHubActions/description": "Конфигурация CI/CD",
+
+  "symbols/useTemplateEnv/displayName": "Добавить .env.example",
+  "symbols/useTemplateEnv/description": "Шаблон переменных окружения",
+
+  "symbols/useGitignore/displayName": "Добавить .gitignore",
+  "symbols/useGitignore/description": "Правила исключения файлов из Git",
+
+  "symbols/useDapper/displayName": "Подключить Dapper",
+  "symbols/useDapper/description": "Добавить Dapper и фабрику подключений к базе данных.",
+  
+  "symbols/useEfCore/displayName": "Подключить EntityFrameworkCore",
+  "symbols/useEfCore/description": "Добавить EntityFrameworkCore и контекст подключений к базе данных."
+}

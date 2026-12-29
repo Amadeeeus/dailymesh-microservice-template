@@ -1,8 +1,8 @@
 ﻿using System.Data.Common;
-using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Interfaces;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Dapper.Interfaces;
 using Npgsql;
 
-namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+namespace DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.Dapper.Implementations;
 
 public class DbConnectionFactory(NpgsqlDataSource dataSource) : IDbConnectionFactory
 {

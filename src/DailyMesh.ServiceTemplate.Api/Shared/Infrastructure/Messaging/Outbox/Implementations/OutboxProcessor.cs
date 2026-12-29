@@ -1,5 +1,6 @@
 ﻿using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka.Producer.Interfaces;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence;
+using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 

@@ -4,7 +4,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Authentification;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Cashing;
 // #endif
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Healthchecks;
-// #if(useInbox && useKafka)
+//#if (useKafka && useEfCore && useInbox)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
 // #endif
 
@@ -12,7 +12,7 @@ using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Inbox;
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Kafka;
 // #endif
 
-// #if(useOutbox && useKafka)
+// #if(useOutbox && useKafka && useEfCore)
 using DailyMesh.ServiceTemplate.Api.Shared.Infrastructure.Messaging.Outbox;
 // #endif
 
@@ -35,15 +35,16 @@ public static class ServiceCollectionExtensions
     {
         services.AddFastEndpoints();
         services.SwaggerDocument();
-        
+        // #if(useDapper || useEfCore)
         services.AddDatabase(configuration);
+        // #endif
         // #if(useRedis)
         services.AddCashing(configuration);
         // #endif
         // #if(useKafka)
         services.AddKafkaMessaging(configuration);
         // #endif
-        // #if(useInbox && useKafka)
+        //#if (useKafka && useEfCore && useInbox)
         services.AddInboxServices(configuration);
         // #endif
         services.AddAuthentificationJwt(configuration);
@@ -56,7 +57,7 @@ public static class ServiceCollectionExtensions
         // #else
         // services.AddHttpClient()
         // #endif
-        // #if(useOutbox && useKafka)
+        //#if (useKafka && useEfCore && useOutbox)
         services.AddOutbox(configuration);
         // #endif
         services.AddExceptionHandler<GlobalExceptionHandler>();

@@ -4,7 +4,8 @@
         <TargetFramework>net10.0</TargetFramework>
 
         <PackageId>DailyMesh.Templates</PackageId>
-        <PackageVersion>1.0.0</PackageVersion>
+        <PackageVersion>1.1.0</PackageVersion>
+        <PackageIcon>icon.png</PackageIcon>
         <Title>DailyMesh Microservice Template</Title>
         <Authors>Pavel Kravchenko</Authors>
 
@@ -22,6 +23,7 @@
 
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageReleaseNotes>https://github.com/Amadeeeus/DailyMesh-Microservice-Template/blob/main/CHANGELOG.md</PackageReleaseNotes>
 
         <PackageType>Template</PackageType>
         <IsPackable>true</IsPackable>
@@ -39,10 +41,18 @@
                 Include="src/**/*;tests/**/*;.template.config/**/*;.github/**/*;*.sln;*.slnx;.gitignore;.dockerignore;.env.example;compose.yaml;LICENSE;README.md"
                 Exclude="**/bin/**;**/obj/**;**/.idea/**;**/.vs/**;**/TestResults/**;**/.env;**/.env.*;**/*.user;**/*.suo;**/*.nupkg" />
 
+        <None Include=".template.config/icon.png"
+              Pack="true"
+              PackagePath="/" />
+
         <Content Include=".env.example"
                  Condition="'$(MSBuildProjectDirectory)' != ''" />
 
         <None Include="README.md"
+              Pack="true"
+              PackagePath="/" />
+
+        <None Include="CHANGELOG.md;CHANGELOG.ru.md"
               Pack="true"
               PackagePath="/" />
     </ItemGroup>

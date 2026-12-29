@@ -11,7 +11,7 @@
   "name": "DailyMesh Microservice Template",
   "shortName": "dailymesh-service",
   "sourceName": "DailyMesh.ServiceTemplate",
-  "description": "Шаблон микросервиса .NET 10 с FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry и Docker.",
+  "description": "Configurable .NET 10 microservice template with FastEndpoints, PostgreSQL, Kafka, Redis, OpenTelemetry and Docker.",
   "preferNameDirectory": true,
   "tags": {
     "language": "C#",
@@ -23,14 +23,16 @@
       "datatype": "text",
       "defaultValue": "microservice-template",
       "replaces": "microservice-template",
-      "description": "Имя сервисной инфраструктуры"
+      "displayName": "Service Name",
+      "description": "Infrastructure service name"
     },
     "databaseName": {
       "type": "parameter",
       "datatype": "text",
       "defaultValue": "microservice_db",
       "replaces": "microservice_db",
-      "description": "Имя базы данных"
+      "displayName": "Database Name",
+      "description": "PostgreSQL database name"
     },
     "apiPort": {
       "type": "parameter",
@@ -42,7 +44,8 @@
           "after": "API_PORT="
         }
       ],
-      "description": "Внешний порт сервиса"
+      "displayName": "API Port",
+      "description": "External microservice API port"
     },
     "postgresPort": {
       "type": "parameter",
@@ -54,7 +57,8 @@
           "after": "POSTGRES_PORT="
         }
       ],
-      "description": "Порт Postgres"
+      "displayName": "PostgreSQL Port",
+      "description": "External PostgreSQL port"
     },
     "redisPort": {
       "type": "parameter",
@@ -66,7 +70,8 @@
           "after": "REDIS_PORT="
         }
       ],
-      "description": "Порт Redis"
+      "displayName": "Redis Port",
+      "description": "External Redis port",
     },
     "kafkaPort": {
       "type": "parameter",
@@ -78,7 +83,8 @@
           "after": "KAFKA_PORT="
         }
       ],
-      "description": "Порт Kafka"
+      "displayName": "Kafka Port",
+      "description": "External Kafka broker port",
     },
     "dashboardPort": {
       "type": "parameter",
@@ -90,7 +96,8 @@
           "after": "DASHBOARD_PORT="
         }
       ],
-      "description": "Внешний порт Aspire дашборда"
+      "displayName": "Aspire Dashboard Port",
+      "description": "External Aspire Dashboard port",
     },
     "otlpPort": {
       "type": "parameter",
@@ -102,82 +109,99 @@
           "after": "OTLP_PORT="
         }
       ],
-      "description": "Внешный порт OTLP"
+      "displayName": "OTLP Port",
+      "description": "External OpenTelemetry receiver port",
     },
-    "useGitHubActions" :
-    {
-      "type" : "parameter",
-      "datatype": "bool",
-      "defaultValue": "true",
-      "description": "Триггер включения CI/CD GitHub Actions"
-    },
-    "useHttpResilience" : {
-      "type" : "parameter",
-      "datatype": "bool",
-      "defaultValue": "true",
-      "description": "Триггер политик HTTP"
-    },
-    "useTelemetry" : {
-      "type" : "parameter",
-      "datatype": "bool",
-      "defaultValue": "true",
-      "description": "Триггер телеметрии"
-    },
-    "useKafka" :
-    {
+    "useGitHubActions": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер Kafka"
+      "displayName": "Include GitHub Actions",
+      "description": "Include GitHub Actions CI/CD workflows"
     },
-    "useRedis" :
-    {
+    "useHttpResilience": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер Redis"
+      "displayName": "Enable HTTP Resilience",
+      "description": "Include HTTP resilience policies"
     },
-    "useOutbox" :
-    {
+    "useTelemetry": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер Outbox паттерна"
+      "displayName": "Enable OpenTelemetry",
+      "description": "Include distributed tracing and metrics"
     },
-    "useInbox" :
-    {
+    "useKafka": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер Inbox паттерна"
+      "displayName": "Enable Apache Kafka",
+      "description": "Include Kafka messaging infrastructure"
     },
-    "useDockerfile" : 
-    {
+    "useRedis": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер присутствия Dockerfile"
+      "displayName": "Enable Redis Cache",
+      "description": "Include Redis caching infrastructure"
     },
-    "useDockerCompose" :
-    {
+    "useOutbox": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер присутствия Docker Compose"
+      "displayName": "Enable Transactional Outbox",
+      "description": "Include reliable outgoing messaging. Requires Kafka and Entity Framework Core.",
     },
-    "useTemplateEnv" :
-    {
+    "useInbox": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер присутствия шаблона .env"
+      "displayName": "Enable Transactional Inbox",
+      "description": "Include idempotent message processing. Requires Kafka and Entity Framework Core.",
     },
-    "useGitignore" :
-    {
+    "useDockerfile": {
       "type": "parameter",
       "datatype": "bool",
       "defaultValue": "true",
-      "description": "Триггер присутствия шаблона .env"
+      "displayName": "Include Dockerfile",
+      "description": "Include Docker image build configuration"
+    },
+    "useDockerCompose": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Include Docker Compose",
+      "description": "Include local container orchestration configuration",
+    },
+    "useDapper": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Include Dapper",
+      "description": "Include Dapper and database connection factory"
+    },
+    "useEfCore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Include Entity Framework Core",
+      "description": "Include Entity Framework Core and database context"
+    },
+    "useTemplateEnv": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Include .env.example",
+      "description": "Include environment variables configuration example"
+    },
+    "useGitignore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "true",
+      "displayName": "Include .gitignore",
+      "description": "Include Git ignore rules"
     }
   },
   "sources": [
@@ -210,7 +234,7 @@
           "condition": "(!useGitHubActions)",
           "exclude": [
             ".github/**"
-          ],
+          ]
         },
         {
           "condition": "(!useHttpResilience)",
@@ -221,8 +245,18 @@
         {
           "condition": "(!useKafka)",
           "exclude": [
-            "**/Shared/Infrastructure/Messaging/Kafka/**",
-            "**/Shared/Infrastructure/Messaging/Outbox/**",
+            "**/Shared/Infrastructure/Messaging/Kafka/**"
+          ]
+        },
+        {
+          "condition": "(!useKafka || !useEfCore || !useOutbox)",
+          "exclude": [
+            "**/Shared/Infrastructure/Messaging/Outbox/**"
+          ]
+        },
+        {
+          "condition": "(!useKafka || !useEfCore || !useInbox)",
+          "exclude": [
             "**/Shared/Infrastructure/Messaging/Inbox/**"
           ]
         },
@@ -233,15 +267,15 @@
           ]
         },
         {
-          "condition": "(!useOutbox)",
+          "condition": "(!useDapper)",
           "exclude": [
-            "**/Shared/Infrastructure/Messaging/Outbox/**"
+            "**/Shared/Infrastructure/Persistence/Dapper/**"
           ]
         },
         {
-          "condition": "(!useInbox)",
+          "condition": "(!useEfCore)",
           "exclude": [
-            "**/Shared/Infrastructure/Messaging/Inbox/**"
+            "**/Shared/Infrastructure/Persistence/EntityFrameworkCore/**"
           ]
         },
         {
